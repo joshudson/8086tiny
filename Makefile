@@ -12,14 +12,22 @@ OPTS_SDL=`sdl-config --cflags --libs`
 OPTS_NOGFX=-DNO_GRAPHICS
 OPTS_SLOWCPU=-DGRAPHICS_UPDATE_DELAY=25000
 
+std: bios.bin tinyxms.sys fixboot.com quitemu.com 8086tiny
+
 bios.bin: bios.asm
 	nasm -f bin -l bios.lst -o bios.bin bios.asm
 
 tinyxms.sys: tinyxms.asm
-	nasm -f bin -I ../lmacros/ -I lmacros/ -l tinyxms.lst -o tinyxms.sys tinyxms.asm
+	nasm -f bin -I lmacros/ -l tinyxms.lst -o tinyxms.sys tinyxms.asm
+
+tinyrd.sys: tinyrd.asm
+	nasm -f bin -I lmacros/ -l tinyrd.lst -o tinyrd.sys tinyrd.asm
 
 quitemu.com: quitemu.asm
 	nasm -f bin -o quitemu.com quitemu.asm
+
+fixboot.com: fixboot.asm
+	nasm -f bin -o fixboot.com fixboot.asm
 
 8086tiny: 8086tiny.c bios.bin tinyxms.sys quitemu.com
 	${CC} 8086tiny.c ${OPTS_SDL} ${OPTS_ALL} -o 8086tiny
