@@ -124,7 +124,7 @@ interrupt:
 	pop	es
 	pop	ds
 	retf
-.ecmd	mov	ax, 8101h
+.ecmd	mov	ax, 8103h
 	jmp	.bcmd
 .media	mov	[es:di + RPlen], al
 	jmp	.succ
