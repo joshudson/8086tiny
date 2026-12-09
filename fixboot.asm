@@ -593,14 +593,13 @@ bootlba32:
 	mov	cx, 0FFFFh
 	mov	[bp + 20], cx	; Impossible value force reload
 	mov	[bp + 22], cx
-.ndir	mov	cx, 1
-	call	.readcluster
+.ndir	call	.readcluster
 	mov	bl, 0
 	mov	bh, [sectorspercluster]
 	shl	bh, 1
 	xor	di, di
-	mov	si, bootfilenamereal
-.find	push	di
+.find	mov	si, bootfilenamereal
+	push	di
 	mov	cx, 11
 	repe	cmpsb
 	pop	di
@@ -629,7 +628,7 @@ bootlba32:
 	jb	.kload
 	mov	bl, [7DFDh]	; Kernel expects boot disk in BL
 	jmp	0060h:0000h
-.isnext	cmp	[bp + 16], word 12h ;0FFF7h
+.isnext	cmp	[bp + 16], word 0FFF6h
 	jb	.ret
 	cmp	[bp + 18], word 0FFFh
 .ret	ret
